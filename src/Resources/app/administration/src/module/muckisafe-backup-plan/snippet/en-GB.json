@@ -1,4 +1,9 @@
 {
+  "global": {
+    "sw-admin-menu": {
+      "textProjectName": "MuckiSafe"
+    }
+  },
   "muckisafe-backup-plan": {
     "general": {
       "mainMenuLabel": "Backup Planner",

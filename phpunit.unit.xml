@@ -8,6 +8,7 @@
             <file>tests/Services/SettingsTest.php</file>
             <directory>tests/Schedule</directory>
             <directory>tests/Controller</directory>
+            <directory>tests/Container</directory>
         </testsuite>
     </testsuites>
 </phpunit>

@@ -25,5 +25,16 @@
                 <argument type="service" id="service_container"/>
             </call>
         </service>
+        <service id="MuckiSafePlugin\Container\ContainerVersion">
+            <argument>%env(default::MUCKISAFE_VERSION)%</argument>
+        </service>
+        <service id="MuckiSafePlugin\Container\PluginVersion"/>
+        <service id="MuckiSafePlugin\Controller\ContainerVersionController" public="true">
+            <argument type="service" id="MuckiSafePlugin\Container\ContainerVersion"/>
+            <argument type="service" id="MuckiSafePlugin\Container\PluginVersion"/>
+            <call method="setContainer">
+                <argument type="service" id="service_container"/>
+            </call>
+        </service>
     </services>
 </container>

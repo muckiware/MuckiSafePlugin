@@ -17,6 +17,17 @@
     </div>
     {% endblock %}
 
+    <div class="muckisafe-backup-plan-timeline__body">
+
+    {% block muckisafe_backup_plan_timeline_now %}
+    <div
+        v-if="nowMarkerMinute !== null"
+        class="muckisafe-backup-plan-timeline__now"
+        :style="nowMarkerStyle"
+        aria-hidden="true"
+    ></div>
+    {% endblock %}
+
     {% block muckisafe_backup_plan_timeline_load %}
     <div class="muckisafe-backup-plan-timeline__row muckisafe-backup-plan-timeline__row--load">
         <div class="muckisafe-backup-plan-timeline__label">
@@ -129,6 +140,8 @@
         {% endblock %}
     </div>
     {% endblock %}
+
+    </div>
 
     {% block muckisafe_backup_plan_timeline_legend %}
     <div class="muckisafe-backup-plan-timeline__legend">

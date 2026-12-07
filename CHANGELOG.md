@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file.
 
+### [0.3.0]
+
+### Added
+- Administration main menu header shows "MuckiSafe" instead of "Master" (snippet override of
+  `global.sw-admin-menu.textProjectName`)
+- Administration main menu header shows a single version line instead of the Core and Master versions
+  (override of `sw-version`, the original component stays unchanged): the version of the running
+  MuckiSafe Docker image from the environment variable `MUCKISAFE_VERSION`, falling back to the
+  plugin version from its `composer.json`
+- `Container\ContainerVersion` and `Container\PluginVersion` resolving these versions
+- API `GET /api/_action/muckisafe/container-version` returning `version` and `source`
+  (`container` or `plugin`)
+
 ### [0.1.0]
 
 ### Added
