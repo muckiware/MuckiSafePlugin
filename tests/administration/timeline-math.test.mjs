@@ -6,6 +6,7 @@ import {
     snapMinute,
     dailyOccurrences,
     formatWallTime,
+    nowMinute,
 } from '../../src/Resources/app/administration/src/module/muckisafe-backup-plan/helper/timeline-math.js';
 
 test('toMinutes is relative to window start', () => {
@@ -36,4 +37,11 @@ test('clipSegments drops occurrences outside the window', () => {
 test('formatWallTime renders wall clock time in the time zone', () => {
     assert.equal(formatWallTime('2026-11-26T23:00:00Z', 135, 'Europe/Berlin'), '02:15');
     assert.equal(formatWallTime('2026-03-28T23:00:00Z', 180, 'Europe/Berlin'), '04:00');
+});
+
+test('nowMinute returns the position inside the window and null outside', () => {
+    const windowStart = '2026-11-26T23:00:00Z';
+    assert.equal(nowMinute(windowStart, Date.parse('2026-11-27T01:30:00Z'), 1440), 150);
+    assert.equal(nowMinute(windowStart, Date.parse('2026-11-26T22:59:00Z'), 1440), null);
+    assert.equal(nowMinute(windowStart, Date.parse('2026-11-27T23:00:00Z'), 1440), null);
 });

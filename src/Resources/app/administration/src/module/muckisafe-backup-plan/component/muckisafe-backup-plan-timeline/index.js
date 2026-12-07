@@ -1,6 +1,6 @@
 import template from './muckisafe-backup-plan-timeline.html.twig';
 import './muckisafe-backup-plan-timeline.scss';
-import { formatWallTime, snapMinute } from '../../helper/timeline-math';
+import { formatWallTime, nowMinute, snapMinute } from '../../helper/timeline-math';
 
 const { Component } = Shopware;
 
@@ -12,6 +12,9 @@ const AXIS_LABEL_HOURS = 3;
 
 /** Number of block colours defined in the stylesheet (--color-0 … --color-3). */
 const COLOR_COUNT = 4;
+
+/** Refresh interval of the current time marker in milliseconds. */
+const NOW_TICK_MS = 30000;
 
 /**
  * Gantt style day timeline of the backup plan: a "Load" row with the conflict zones, then one row
@@ -69,6 +72,8 @@ Component.register('muckisafe-backup-plan-timeline', {
             V6_5_0_0: false,
             V6_6_0_0: false,
             drag: null,
+            now: Date.now(),
+            nowTimer: null,
         };
     },
 
@@ -77,7 +82,14 @@ Component.register('muckisafe-backup-plan-timeline', {
         this.V6_5_0_0 = this.feature.isActive('V6_5_0_0') && !this.V6_6_0_0;
     },
 
+    mounted() {
+        this.nowTimer = window.setInterval(() => {
+            this.now = Date.now();
+        }, NOW_TICK_MS);
+    },
+
     beforeUnmount() {
+        window.clearInterval(this.nowTimer);
         this.endDrag();
     },
 
@@ -117,6 +129,17 @@ Component.register('muckisafe-backup-plan-timeline', {
             labels.push({ minute: this.dayLength, label: '24' });
 
             return labels;
+        },
+
+        /**
+         * Current time on the timeline, null when the shown day is not today.
+         */
+        nowMarkerMinute() {
+            return nowMinute(this.windowStart, this.now, this.dayLength);
+        },
+
+        nowMarkerStyle() {
+            return { '--muckisafe-now-fraction': this.nowMarkerMinute / this.dayLength };
         },
 
         itemIds() {

@@ -73,3 +73,17 @@ export function formatWallTime(windowStartIso, minute, timeZone) {
         hourCycle: 'h23',
     }).format(date);
 }
+
+/**
+ * Position of a point in time on the timeline, or null when it lies outside the window.
+ *
+ * @param {string} windowStartIso
+ * @param {number} nowMs epoch milliseconds
+ * @param {number} dayLength
+ * @returns {number|null} minutes since the window start
+ */
+export function nowMinute(windowStartIso, nowMs, dayLength) {
+    const minute = (nowMs - Date.parse(windowStartIso)) / MS_PER_MINUTE;
+
+    return minute >= 0 && minute < dayLength ? minute : null;
+}

@@ -8,12 +8,14 @@
     --muckisafe-estimated: #e58a00;
     --muckisafe-conflict: #e5484d;
     --muckisafe-grid: rgba(128, 128, 128, 0.18);
+    --muckisafe-now: #e5484d;
+    --muckisafe-label-width: 240px;
 
     font-size: 13px;
 
     &__row {
         display: grid;
-        grid-template-columns: 240px 1fr;
+        grid-template-columns: var(--muckisafe-label-width) 1fr;
         align-items: center;
         min-height: 40px;
         border-top: 1px solid rgba(128, 128, 128, 0.25);
@@ -59,6 +61,35 @@
         font-size: 11px;
         opacity: 0.65;
         white-space: nowrap;
+    }
+
+    &__body {
+        position: relative;
+    }
+
+    // Current time marker across the load and all backup rows, above the blocks;
+    // pointer events pass through so blocks stay draggable underneath.
+    &__now {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: calc(var(--muckisafe-label-width) + (100% - var(--muckisafe-label-width)) * var(--muckisafe-now-fraction));
+        z-index: 1;
+        width: 2px;
+        margin-left: -1px;
+        background: var(--muckisafe-now);
+        pointer-events: none;
+
+        &::before {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: -3px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--muckisafe-now);
+        }
     }
 
     &__hours {
